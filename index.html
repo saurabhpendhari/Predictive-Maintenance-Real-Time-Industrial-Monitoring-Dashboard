@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predictive Maintenance | Control Center</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">PM</span><div><b>MAINTENANCE</b><small>INTELLIGENCE</small></div></div>
+    <div class="side-label">WORKSPACE</div><div class="nav active">▦ &nbsp; Overview</div><div class="nav">◷ &nbsp; Live monitoring</div><div class="nav">⌁ &nbsp; Predictions</div>
+    <div class="side-label lower">SYSTEM</div><div class="nav">⚙ &nbsp; Configuration</div>
+    <div class="sidebar-foot"><span class="pulse"></span> Sensor stream active</div>
+  </aside>
+  <main class="main">
+    <header><div><div class="eyebrow">OPERATIONS / OVERVIEW</div><h1>Predictive Maintenance</h1><p class="sub">Real-time equipment health and failure risk monitoring.</p></div><div class="header-right"><span class="live-pill"><i></i> LIVE</span><span id="clock">--:--:--</span></div></header>
+    <section class="machine-bar"><div><span class="eyebrow">MONITORED ASSET</span><h2>Machine 01 <span class="machine-id">MACHINE-01</span></h2></div><div class="machine-meta"><span class="dot-green"></span> Streaming <span class="divider-v"></span> Refresh: 2 sec</div></section>
+    <section class="metrics">
+      <article class="metric"><div class="metric-top"><span>TEMPERATURE</span><span class="metric-icon">♨</span></div><div class="metric-value"><span id="temperature">--</span><small>°C</small></div><div class="metric-foot">Operating temperature</div></article>
+      <article class="metric"><div class="metric-top"><span>VIBRATION</span><span class="metric-icon">〰</span></div><div class="metric-value"><span id="vibration">--</span><small>mm/s</small></div><div class="metric-foot">Overall vibration</div></article>
+      <article class="metric"><div class="metric-top"><span>PRESSURE</span><span class="metric-icon">◉</span></div><div class="metric-value"><span id="pressure">--</span><small>bar</small></div><div class="metric-foot">System pressure</div></article>
+      <article class="metric"><div class="metric-top"><span>MOTOR SPEED</span><span class="metric-icon">↻</span></div><div class="metric-value"><span id="rpm">--</span><small>RPM</small></div><div class="metric-foot">Rotations per minute</div></article>
+      <article class="metric"><div class="metric-top"><span>CURRENT</span><span class="metric-icon">ϟ</span></div><div class="metric-value"><span id="current">--</span><small>A</small></div><div class="metric-foot">Electrical current</div></article>
+    </section>
+    <section class="content-grid">
+      <article class="panel prediction-panel"><div class="panel-heading"><div><span class="eyebrow">MACHINE LEARNING</span><h3>Failure probability</h3></div><span class="model-tag">RANDOM FOREST</span></div>
+        <div class="risk-wrap"><div class="gauge" id="gauge"><div class="gauge-inner"><strong id="probability">--%</strong><span>Predicted risk</span></div></div><div class="risk-copy"><span id="status" class="status neutral">WAITING</span><h4 id="risk-title">Collecting sensor data</h4><p id="risk-description">The model evaluates incoming sensor readings and estimates failure risk for the next 24 hours.</p><div class="threshold">Alert threshold <b>{{ threshold }}%</b></div></div></div>
+      </article>
+      <article class="panel chart-panel"><div class="panel-heading"><div><span class="eyebrow">LIVE TELEMETRY</span><h3>Sensor trend</h3></div><span class="chart-note">Last 30 readings</span></div><div class="chart-box"><canvas id="trendChart"></canvas></div></article>
+    </section>
+    <section class="panel alert-panel"><div class="panel-heading"><div><span class="eyebrow">EVENT MANAGEMENT</span><h3>Alert center</h3></div><span id="alert-count" class="count">0 events</span></div><div id="alert-list" class="alert-list"><div class="empty">No alerts yet. Monitoring machine health...</div></div></section>
+    <footer><span>Predictive Maintenance Dashboard · Demonstration build</span><span id="last-update">Waiting for first reading</span></footer>
+  </main>
+  <script>window.ALERT_THRESHOLD = {{ threshold }};</script>
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body></html>

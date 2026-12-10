@@ -1,0 +1,34 @@
+services:
+  dashboard:
+    build: .
+    container_name: predictive-maintenance-dashboard
+    command: python app/server.py
+    ports:
+      - "5000:5000"
+    environment:
+      - DB_PATH=/app/data/sensors.db
+      - MODEL_PATH=/app/models/failure_model.joblib
+      - ALERT_THRESHOLD=0.70
+      - WEBHOOK_URL=${WEBHOOK_URL:-}
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - ALERT_EMAIL_TO=${ALERT_EMAIL_TO:-}
+    volumes:
+      - sensor_data:/app/data
+    restart: unless-stopped
+  sensor-generator:
+    build: .
+    container_name: predictive-maintenance-sensor-generator
+    command: python sensor_generator.py
+    environment:
+      - DB_PATH=/app/data/sensors.db
+      - GENERATOR_INTERVAL=2
+    volumes:
+      - sensor_data:/app/data
+    depends_on:
+      - dashboard
+    restart: unless-stopped
+volumes:
+  sensor_data:
